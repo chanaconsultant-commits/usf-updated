@@ -1,0 +1,619 @@
+<!--@media brian_books chana_books btstage-->
+<!--@seo title="เรียนฟรี! คลาสออนไลน์ Ultimate Success Formula" desc="คลาสออนไลน์ฟรี (มูลค่า 2,950฿) · สมการความสำเร็จ 4 ตัวแปร: ตั้งเป้า วินัย เวลา การขาย · 4 EP 10 ชม. ดูทบทวนได้ 1 ปี"-->
+<!-- ===== USF · Online funnel · วางทั้งก้อนใน Custom HTML element (เพจใหม่ใน Solid เช่น /usf-online)
+  หน้าเดียว 2 สเตต:
+   A) ลงทะเบียนรับฟรี "คลาสออนไลน์ Ultimate Success Formula 10 ชม." → ติดแท็ก usf_online (ฟรี)
+   B) หน้าขอบคุณ = อัพเซลล์คลาส Onsite ครั้งสุดท้าย ราคาพิเศษนักเรียนเก่า 4,950 (ลด 5,000) → ติดแท็ก usf_meetc เมื่อจ่ายสำเร็จ
+  flow เขียนเองในหน้านี้ ไม่ใช้ _core.js (กัน side-effect กับหน้า a-stage) -->
+<!--@include _base.html-->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1846642226577523');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1846642226577523&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<style>
+.usf.vo{--ink:#fff;--text:#DCE5F0;--mute:#AEBFD6;--line:rgba(255,255,255,.18);--card:rgba(255,255,255,.06);--acc:#fff;--on-acc:#00274E;--soft:rgba(255,255,255,.1);--cta:#B91C1C;--deep:#00274E;
+  background:#00274E;color:var(--text)}
+.usf.vo .light{--ink:var(--navy);--text:#1F2937;--mute:#4b5565;--line:var(--n15);--card:#fff;--acc:var(--navy);--on-acc:#fff;--soft:var(--lbg);background:var(--warm);color:var(--text)}
+.usf.vo h2{font-weight:400;font-size:clamp(28px,3.4vw,46px);line-height:1.25}
+.usf.vo .lead{color:var(--mute);font-size:18px;max-width:600px;margin-top:18px}
+.usf.vo .icbox{color:#fff}
+.usf.vo .btn.light{--acc:#fff;--on-acc:var(--navy)}
+
+/* sticky red promo bar (top of page) */
+.usf.vo .promobar{position:sticky;top:0;z-index:40;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;padding:11px 18px;background:#B91C1C;color:#fff;font:600 15px/1.35 "Prompt",sans-serif;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.usf.vo .promobar .ic{width:18px;height:18px;color:#fff;flex:none}
+.usf.vo .promobar b{font-weight:700}
+.usf.vo .promobar em{font-style:normal;font-weight:600;opacity:.92;font-size:13.5px}
+.usf.vo .promobar [data-meetc-cd]{font-variant-numeric:tabular-nums;letter-spacing:.3px}
+@media(max-width:560px){.usf.vo .promobar{font-size:13.5px;padding:10px 14px}.usf.vo .promobar em{width:100%;font-size:12.5px}}
+
+/* hero */
+.usf.vo .hero{position:relative;padding:30px max(6vw,20px) 54px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#4D6883 0%,var(--deep) 58%)}
+.usf.vo .hero-media{position:absolute;inset:0;z-index:-1;background:var(--navy);overflow:hidden}
+.usf.vo .hero-media video{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity;opacity:.5}
+.usf.vo .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,39,78,.42),rgba(0,39,78,.74) 72%,var(--deep))}
+
+/* 4 variables */
+.usf.vo .vars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,44px)}
+.usf.vo .vars article{position:relative;padding:24px 20px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.usf.vo .vars .op{position:absolute;top:18px;right:18px;font:300 26px "Poppins",sans-serif;color:var(--n40)}
+.usf.vo .vars b{display:block;color:#fff;font:500 18px "Poppins",sans-serif;margin:16px 0 2px}
+.usf.vo .vars .th{display:block;color:var(--n40);font-size:14px;margin-bottom:10px}
+.usf.vo .vars p{font-size:15px;line-height:1.55;color:var(--text);margin:0}
+
+/* bios */
+.usf.vo .bios{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,40px);margin-top:clamp(28px,4vw,44px)}
+.usf.vo .bio{display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:center}
+.usf.vo .bio-ph{margin:0;width:132px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--navy);flex:none}
+.usf.vo .bio-ph img{width:100%;height:100%;object-fit:cover}
+.usf.vo .bio h3{color:#fff;font-weight:500;font-size:clamp(22px,2.4vw,28px);margin:2px 0 8px}
+.usf.vo .bio p{font-size:15px;line-height:1.6;color:var(--text);margin:0}
+.usf.vo .bio .kick{margin-bottom:0}
+.usf.vo .hero .logo{color:#fff;margin-bottom:60px}
+.usf.vo .hero-copy{max-width:900px}
+.usf.vo .kick{font:500 15px/1.5 "Poppins","Prompt",sans-serif;color:var(--text);margin-bottom:16px;display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05)}
+.usf.vo h1{font-weight:300;font-size:clamp(32px,5.6vw,72px);line-height:1.15;color:#fff}
+.usf.vo h1 b{font-weight:600}
+.usf.vo .sub{font-size:clamp(17px,1.6vw,20px);max-width:640px;margin:22px 0 30px;color:var(--text)}
+.usf.vo .sub b{color:#fff;font-weight:500}
+.usf.vo .facts{list-style:none;margin:48px 0 0;padding:24px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.usf.vo .facts li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--mute)}
+.usf.vo .facts b{display:block;color:#fff;font-weight:500;font-size:16px}
+.usf.vo .facts .ic{color:var(--n40);margin-top:2px}
+
+/* thank-you banner */
+.usf.vo .ty{text-align:center;max-width:620px;margin:0 auto}
+.usf.vo .ty .done-mark{margin-bottom:18px}
+.usf.vo .ty h2{color:#fff}
+.usf.vo .ty p{color:var(--text);margin-top:12px}
+.usf.vo .ty .mailnote{display:inline-flex;gap:10px;align-items:center;margin-top:18px;padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:15px;color:#fff}
+
+/* upsell */
+.usf.vo .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:var(--cta);color:#fff;font:600 14px "Prompt",sans-serif;margin-bottom:18px}
+.usf.vo .up-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,70px);align-items:center;margin-top:8px}
+.usf.vo .letterbox{position:relative;margin:0;aspect-ratio:16/9;--rad:22px;border-radius:22px;overflow:hidden;background:#000}
+.usf.vo .letterbox video{width:100%;height:100%;object-fit:cover}
+.usf.vo .up-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.usf.vo .up-list li{display:flex;gap:12px;font-size:16px;line-height:1.5}
+.usf.vo .up-list .ic{color:var(--n40);margin-top:3px}
+.usf.vo .up-list b{color:#fff;font-weight:500}
+.usf.vo .last{display:inline-flex;align-items:center;gap:9px;margin-top:6px;color:#ffb4b4;font-weight:500;font-size:15px}
+
+/* SPS-style upsell hook + video + value stack */
+.usf.vo .u-kick{display:inline-block;font:600 clamp(15px,1.8vw,18px) "Prompt",sans-serif;color:#ffb4b4;margin-bottom:16px}
+.usf.vo h1.u-head{font-weight:300;font-size:clamp(28px,4.4vw,52px);line-height:1.2;color:#fff;max-width:900px;margin:0 auto}
+.usf.vo h1.u-head b{font-weight:600}
+.usf.vo h1.u-head u{text-decoration:none;box-shadow:inset 0 -.12em 0 var(--cta);padding:0 .04em}
+.usf.vo .vbar{max-width:860px;margin:0 auto;background:var(--navy);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;padding:13px 18px;text-align:center;color:#fff;font:600 15px "Prompt",sans-serif;display:flex;align-items:center;justify-content:center;gap:9px}
+.usf.vo .vbar .ic{width:20px;height:20px;color:#ff6b6b}
+.usf.vo .u-letterbox{position:relative;max-width:860px;margin:0 auto;aspect-ratio:16/9;overflow:hidden;background:#000;border:1px solid var(--line);border-radius:0 0 16px 16px}
+.usf.vo .u-letterbox video{width:100%;height:100%;object-fit:cover}
+.usf.vo .u-letterbox .tapsound{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:11px 20px;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;font:600 15px "Prompt",sans-serif;pointer-events:none;transition:opacity .3s;z-index:2}
+.usf.vo .u-letterbox .tapsound .ic{width:20px;height:20px}
+.usf.vo .u-letterbox.played .tapsound{opacity:0}
+.usf.vo .offercard h3{color:var(--navy);font-weight:600;font-size:19px;text-align:center;margin-bottom:18px}
+.usf.vo .vstack{list-style:none;margin:0 0 22px;padding:0}
+.usf.vo .vstack li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;padding:13px 0;border-bottom:1px dashed #e6eaf0;color:#1F2937}
+.usf.vo .vstack li:first-child{padding-top:0}
+.usf.vo .vstack li:last-child{border-bottom:0}
+.usf.vo .vstack .ic{color:var(--cta);flex:none;width:28px;height:28px;padding:6.5px;border-radius:50%;background:rgba(185,28,28,.09);box-sizing:border-box;margin-top:1px}
+.usf.vo .vstack li>span:first-of-type{flex:1;min-width:0}
+.usf.vo .vstack .val{align-self:flex-start}
+.usf.vo .vstack b{color:var(--navy);font-weight:600}
+.usf.vo .vstack .val{margin-left:auto;white-space:nowrap;color:#8a97a5;font-size:13.5px;padding-left:10px;font-weight:500}
+.usf.vo .saveline{text-align:center;color:#176826;font-weight:600;font-size:15px;margin:2px 0 6px}
+.usf.vo .offercard .vat-note{text-align:center;color:#4b5565;font-size:13.5px;margin:4px 0 6px;line-height:1.5}
+.usf.vo .offercard .vat-note b{color:var(--navy);font-weight:600}
+/* big "last time" emphasis */
+.usf.vo .lasthit{font:300 clamp(22px,3.2vw,34px)/1.3 "Prompt",sans-serif;color:#fff;margin:18px 0 0}
+.usf.vo .lasthit u{text-decoration:none;box-shadow:inset 0 -.12em 0 var(--cta);padding:0 .04em}
+.usf.vo .lasthit span{display:block;font:700 clamp(46px,11vw,96px)/1.1 "Poppins",sans-serif;color:#ff5a5a;margin-top:0.32em;letter-spacing:.5px;text-shadow:0 8px 40px rgba(255,90,90,.3)}
+/* big countdown boxes (like SPS) */
+.usf.vo .bigcd{display:flex;justify-content:center;gap:clamp(7px,1.6vw,12px);margin:0 0 8px}
+.usf.vo .bigcd div{flex:1 1 0;max-width:108px;background:linear-gradient(180deg,#cf2029,#a5151e);border:none;color:#fff;border-radius:12px;padding:14px 4px;text-align:center;box-shadow:0 12px 24px -14px rgba(185,28,28,.7)}
+.usf.vo .bigcd b{display:block;font:700 clamp(28px,7vw,46px)/1 "Poppins",sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.usf.vo .bigcd span{display:block;font-size:12px;color:rgba(255,255,255,.88);margin-top:7px}
+.usf.vo .bigcd-note{text-align:center;color:#b70000;font-weight:600;font-size:14px;margin:12px 0 20px}
+.usf.vo .declinebtn{background:none;border:0;color:var(--n40);font:500 15px "Prompt",sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;transition:color .3s}
+.usf.vo .declinebtn:hover{color:#fff}
+/* why live > online */
+.usf.vo .why{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(26px,4vw,40px)}
+.usf.vo .why article{display:flex;gap:14px;align-items:flex-start;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.usf.vo .why .icbox{flex:none}
+.usf.vo .why b{display:block;color:#fff;font-weight:600;font-size:16px;margin-bottom:5px;line-height:1.4}
+.usf.vo .why p{margin:0;font-size:14.5px;line-height:1.55;color:var(--text)}
+
+/* "สิ่งที่คุณจะได้" box (hook area) */
+.usf.vo .getwrap{max-width:720px;margin:0 auto;display:grid;gap:16px}
+.usf.vo .getcard{position:relative;border:1px solid #E8EDF5;border-radius:20px;background:#fff;padding:clamp(22px,3vw,30px);box-shadow:0 26px 60px -40px rgba(0,0,0,.55)}
+.usf.vo .getcard--hl{border:1.5px solid rgba(185,28,28,.4);background:#fff6f6}
+.usf.vo .getcard__h{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.usf.vo .getcard__h .icbox{width:46px;height:46px;border-radius:14px;background:rgba(225,29,42,.1);color:#E11D2A;border:1px solid rgba(225,29,42,.28);flex:none}
+.usf.vo .getcard__h .icbox svg{width:22px;height:22px}
+.usf.vo .getcard__h h4{margin:0;color:var(--navy);font:600 clamp(17px,2.2vw,20px)/1.3 "Prompt",sans-serif}
+.usf.vo .getcard__h .tag{margin-left:auto;font-size:12px;font-weight:700;color:#fff;background:var(--cta);padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(185,28,28,.8)}
+.usf.vo .getcard ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.usf.vo .getcard ul.four{grid-template-columns:1fr 1fr;gap:13px 22px}
+.usf.vo .getcard li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.5;color:#1F2937}
+.usf.vo .getcard li .ic{width:23px;height:23px;flex:none;margin-top:1px;padding:5px;border-radius:50%;background:rgba(0,194,78,.16);color:#00C24E;stroke-width:3.4;box-sizing:border-box}
+.usf.vo .getcard li b{color:var(--navy);font-weight:600}
+.usf.vo .getcard li>div{display:flex;flex-direction:column;gap:2px}
+.usf.vo .getcard li>div span{font-size:13px;color:#5F5A57;line-height:1.45}
+@media(max-width:480px){.usf.vo .getcard ul.four{grid-template-columns:1fr}}
+
+/* ตารางเทียบ ออนไลน์ฟรี vs คลาสสด */
+.usf.vo .cmp{max-width:720px;margin:clamp(24px,4vw,38px) auto 0;border:1px solid #E8EDF5;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 26px 60px -40px rgba(0,0,0,.55)}
+.usf.vo .cmp table{width:100%;border-collapse:collapse;font-size:15px}
+.usf.vo .cmp th,.usf.vo .cmp td{padding:15px 14px;text-align:center;border-bottom:1px solid #E8EDF5}
+.usf.vo .cmp tr:last-child td{border-bottom:0}
+.usf.vo .cmp thead th{color:#8B96A6;font-weight:700;font-size:clamp(16px,2.1vw,19px);padding:18px 14px}
+.usf.vo .cmp thead th:last-child{color:#fff;background:var(--cta);font-weight:700}
+.usf.vo .cmp td:first-child,.usf.vo .cmp th:first-child{text-align:left;color:#1F2937;font-weight:500;padding-left:clamp(22px,3.5vw,32px)}
+.usf.vo .cmp td:last-child,.usf.vo .cmp th:last-child{padding-right:clamp(16px,2.5vw,22px)}
+.usf.vo .cmp td:nth-child(2),.usf.vo .cmp th:nth-child(2){border-left:1px solid #E8EDF5}
+.usf.vo .cmp .live{background:rgba(185,28,28,.06)}
+.usf.vo .cmp td.live{border-left:1px solid rgba(185,28,28,.18);border-right:1px solid rgba(185,28,28,.18)}
+.usf.vo .cmp .yes span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(0,194,78,.16);color:#00C24E}
+.usf.vo .cmp .yes span svg{width:15px;height:15px;stroke-width:3.4}
+.usf.vo .cmp .no{color:var(--n40)}
+.usf.vo .cmp .q{color:#5F5A57;font-size:13.5px}
+.usf.vo .cmp .q.live{color:#B91C1C;font-weight:700}
+
+/* urgency bar in price card */
+.usf.vo .urgent{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;background:#B91C1C;color:#fff;border-radius:14px;padding:12px 18px;font:600 15px/1.35 "Prompt",sans-serif;text-align:center;margin:0 0 18px}
+.usf.vo .urgent .ic{width:18px;height:18px;color:#fff;flex:none}
+.usf.vo .urgent b{font-weight:700}
+.usf.vo .urgent #meetc-cd{font-variant-numeric:tabular-nums;letter-spacing:.3px}
+
+/* offer card (white, strong contrast) */
+.usf.vo .offercard{--ink:var(--navy);--mute:#4b5565;--soft:var(--lbg);--acc:var(--navy);--on-acc:#fff;background:#fff;color:#1F2937;border-radius:24px;padding:clamp(30px,4vw,44px) clamp(26px,4vw,40px);box-shadow:0 44px 92px -46px rgba(0,0,0,.78),0 10px 30px -18px rgba(185,28,28,.22);max-width:720px;margin:0 auto;position:relative;border:1px solid rgba(0,39,78,.08);overflow:hidden}
+.usf.vo .offercard::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#B91C1C,#ff6a6a)}
+.usf.vo .offercard .offer-ic{width:54px;height:54px;border-radius:16px;margin:2px auto 14px;display:grid;place-items:center;background:rgba(185,28,28,.1);color:var(--cta);border:1px solid rgba(185,28,28,.22)}
+.usf.vo .offercard .offer-ic svg{width:26px;height:26px}
+.usf.vo .offercard .save{display:inline-flex;align-items:center;gap:8px;background:#e8f7ee;color:#176826;font-weight:600;font-size:15px;padding:8px 16px;border-radius:999px;margin:4px auto 6px}
+.usf.vo .offercard .amtwrap{text-align:center;margin:6px 0 2px}
+.usf.vo .offercard .was{color:#8a97a5;text-decoration:line-through;font-size:20px;margin-right:10px}
+.usf.vo .offercard .amt{font:600 clamp(52px,9vw,74px)/1.05 "Poppins",sans-serif;color:var(--navy);display:inline}
+.usf.vo .offercard .amt small{font:500 20px "Prompt",sans-serif}
+.usf.vo .offercard .vatrow{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:#4b5565;margin:16px 0 14px;cursor:pointer}
+.usf.vo .offercard .vatrow input{margin-top:3px;flex:none}
+.usf.vo .offercard .note{font-size:13px;color:#8a97a5;text-align:center;margin:12px 0 0;line-height:1.5}
+.usf.vo .offercard .btn{width:100%;--acc:var(--cta);--on-acc:#fff;font-weight:700;box-shadow:0 16px 32px -14px rgba(185,28,28,.65)}
+
+.usf.vo footer{padding:44px max(6vw,20px);font-size:15px;color:var(--mute)}
+.usf.vo footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.usf.vo footer a{color:#fff}
+@media(max-width:860px){.usf.vo .up-grid,.usf.vo .bios,.usf.vo .why{grid-template-columns:1fr}.usf.vo .facts,.usf.vo .vars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.usf.vo .facts,.usf.vo .vars{grid-template-columns:1fr}}
+</style>
+<div class="usf vo">
+<script>document.currentScript.parentNode.classList.add('js')</script>
+<!--@include _sprite.html-->
+
+<!-- ===================== STATE A : FREE ONLINE REGISTRATION ===================== -->
+<div id="stateA">
+  <section class="hero">
+    <div class="hero-media"><video data-usf-video="btstage" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+    <svg class="logo" role="img" aria-label="Chana Consultant"><use href="#logo-h"/></svg>
+    <div class="hero-copy">
+      <span class="kick" data-r="fade" style="color:#ff5a5a;font-weight:700;background:rgba(0,39,78,.85);border-color:rgba(255,120,120,.45);backdrop-filter:blur(4px)"><svg class="ic"><use href="#i-gift"/></svg>ฟรี! คลาสออนไลน์ มูลค่า 2,950 บาท</span>
+      <h1 data-r="mask"><span style="color:#ff5a5a;font-weight:700">Free!</span> <b>Ultimate<br>Success Formula</b></h1>
+      <p class="sub" data-r>คลาสออนไลน์ที่ <b>Brian Tracy</b> สอนร่วมกับ <b>ชนะ วนิชพันธุ์</b> — สมการความสำเร็จ 4 ตัวแปร (ตั้งเป้า · สร้างวินัย · บริหารเวลา · การขายและการโน้มน้าว)</p>
+      <div data-r><a class="btn" href="#register" style="--acc:#B91C1C;--on-acc:#fff">ลงทะเบียนรับฟรีเลย</a></div>
+      <ul class="facts" data-r="stagger">
+        <li><svg class="ic"><use href="#i-play"/></svg><span><b>4 EP · 10 ชั่วโมง</b>เนื้อหาครบทั้งหลักสูตร</span></li>
+        <li><svg class="ic"><use href="#i-clock"/></svg><span><b>ทบทวนได้ 1 ปี</b>เรียนซ้ำที่ไหน เมื่อไรก็ได้</span></li>
+        <li><svg class="ic"><use href="#i-award"/></svg><span><b>Brian Tracy &amp;<br><span style="white-space:nowrap">ชนะ วนิชพันธุ์</span></b></span></li>
+        <li><svg class="ic"><use href="#i-gift"/></svg><span><b>ฟรี 100%</b>แค่ลงทะเบียนรับสิทธิ์</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 VARIABLES -->
+  <section class="band" style="padding-top:clamp(44px,7vw,88px);padding-bottom:0">
+    <div class="wrap">
+      <div style="text-align:center">
+        <h2 data-r="mask">สิ่งที่คุณจะได้เรียนในคลาสออนไลน์</h2>
+        <p class="lead" style="margin:16px auto 0;text-align:center">สมการความสำเร็จ <b style="color:#fff">4 ตัวแปร</b> — 3 ตัวแปรที่ต่อยอดกัน และการขายคือ “ตัวคูณ” ของผลลัพธ์</p>
+      </div>
+      <div class="vars" data-r="stagger">
+        <article><span class="op">1</span><span class="icbox"><svg class="ic"><use href="#i-target"/></svg></span><b>Goal Setting</b><span class="th">ตั้งเป้าหมาย</span><p>ตั้งเป้าทุกปี แต่ไปไม่ถึงสักที — หรือไม่แน่ใจด้วยซ้ำว่าเป้านั้นใช่สิ่งที่อยากได้จริงไหม</p></article>
+        <article><span class="op">+</span><span class="icbox"><svg class="ic"><use href="#i-repeat"/></svg></span><b>Success Habits</b><span class="th">สร้างวินัย</span><p>เริ่มได้ดีทุกครั้ง แต่ทำได้ไม่กี่วันก็หลุด ไม่มีวินัยที่พาไปต่อจนจบ</p></article>
+        <article><span class="op">+</span><span class="icbox"><svg class="ic"><use href="#i-timer"/></svg></span><b>Time Management</b><span class="th">บริหารเวลา</span><p>ทั้งวันยุ่งไม่หยุด แต่งานสำคัญจริง ๆ กลับไม่ได้ทำ หมดไปกับเรื่องด่วนของคนอื่น</p></article>
+        <article><span class="op">×</span><span class="icbox"><svg class="ic"><use href="#i-chat"/></svg></span><b>Sales &amp; Influence</b><span class="th">สื่อสารขยายผล</span><p>ลงมือเองได้แค่คนเดียว ผลเลยโตได้จำกัด — สื่อสารให้คนเชื่อและทำตามไม่ได้ สิ่งดี ๆ ที่คุณมีก็ไปไม่ถึงใคร</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTORS -->
+  <section class="band">
+    <div class="wrap">
+      <div data-r style="text-align:center;margin-bottom:30px"><a class="btn" href="#register" style="--acc:#B91C1C;--on-acc:#fff">ลงทะเบียนรับฟรีเลย</a></div>
+      <div class="bios">
+        <article class="bio" data-r>
+          <figure class="bio-ph"><img data-usf-img="brian_books" alt="Brian Tracy กับหนังสือ Goals!, Eat That Frog! และ Time Management" loading="lazy"></figure>
+          <div>
+            <h3>Brian Tracy</h3>
+            <p>นักเขียนและวิทยากรด้านความสำเร็จระดับโลก เจ้าของหนังสือกว่า 70 เล่ม เช่น Goals!, Eat That Frog! ด้วยหลักคิดเดียวว่า “ความสำเร็จเป็นทักษะที่ทุกคนเรียนรู้ได้”</p>
+          </div>
+        </article>
+        <article class="bio" data-r style="--d:120ms">
+          <figure class="bio-ph"><img data-usf-img="chana_books" alt="ชนะ วนิชพันธุ์ กับหนังสือ Success Formula, NeuroSelling และ Winning Wealth Strategies" loading="lazy"></figure>
+          <div>
+            <h3>ชนะ วนิชพันธุ์</h3>
+            <p>ผู้ร่วมออกแบบและสอนหลักสูตร Ultimate Success Formula กับ Brian Tracy ในเอเชีย ทำงานเคียงข้างอาจารย์มากว่า 15 ปี ผู้ก่อตั้ง Chana Consultant ผู้นำศาสตร์สมอง (Neuroscience) มาใช้กับการขายและธุรกิจจริง</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIAN MESSAGE VIDEO (ย้ายมาจากหน้า upsell) -->
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="vbar"><svg class="ic"><use href="#i-play"/></svg>ฟังจากอาจารย์ Brian Tracy</div>
+      <figure class="u-letterbox" data-r="wipe">
+        <video id="brian-vid" data-usf-video="brianmsg" src="/usf-video.mp4" muted loop playsinline preload="auto" aria-label="Brian Tracy" style="cursor:pointer"></video>
+        <div class="tapsound" aria-hidden="true"><svg class="ic"><use href="#i-vol"/></svg><span>กดเพื่อฟังเสียง</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band light" id="register">
+    <div class="formbox formbox-2col" data-r>
+      <div class="uf-head">
+        <span class="icbox" style="color:var(--navy)"><svg class="ic"><use href="#i-ticket"/></svg></span>
+        <h2>ลงทะเบียนรับคลาสออนไลน์ฟรี</h2>
+      </div>
+      <form id="usfForm" novalidate>
+        <div class="uf-2col">
+        <div class="uf-fields">
+        <div class="uf"><input id="uf-name" name="name" type="text" autocomplete="name" placeholder=" " required><label for="uf-name">ชื่อ - นามสกุล (ภาษาอังกฤษ) <span class="rq">*</span></label></div>
+        <div class="uf-grid">
+          <div class="uf"><input id="uf-nick" name="nickname" type="text" placeholder=" " required><label for="uf-nick">ชื่อเล่น (ภาษาอังกฤษ) <span class="rq">*</span></label></div>
+          <div class="uf"><input id="uf-line" name="line" type="text" placeholder=" " required><label for="uf-line">ID LINE <span class="rq">*</span></label></div>
+        </div>
+        <div class="uf-grid">
+          <div class="uf"><input id="uf-tel" name="tel" type="tel" autocomplete="tel" placeholder=" " required><label for="uf-tel">เบอร์โทร <span class="rq">*</span></label></div>
+          <div class="uf"><input id="uf-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="uf-email">Email <span class="rq">*</span></label></div>
+        </div>
+        <div class="uf-grid">
+          <div class="uf"><input id="uf-co" name="company" type="text" autocomplete="organization" placeholder=" " required><label for="uf-co">บริษัท / องค์กร <span class="rq">*</span></label></div>
+          <div class="uf"><input id="uf-pos" name="position" type="text" autocomplete="organization-title" placeholder=" " required><label for="uf-pos">ตำแหน่ง <span class="rq">*</span></label></div>
+        </div>
+        <div class="uf"><textarea id="uf-prob" name="problem" rows="2" placeholder=" "></textarea><label for="uf-prob">เป้าหมายที่อยากไปให้ถึง (ถ้ามี)</label></div>
+        </div>
+        <div class="uf-pay" style="text-align:center">
+          <div style="font-size:15px;color:#4b5565">คลาสออนไลน์ Ultimate Success Formula</div>
+          <div class="amt" style="margin:6px 0 2px;font-size:clamp(46px,8vw,62px);line-height:1.05">ฟรี</div>
+          <div style="font-size:14px;color:#8a97a5"><s>ปกติมูลค่า 2,950 บาท</s></div>
+          <ul style="list-style:none;padding:0;margin:14px 0 0;font-size:14px;color:#4b5565;line-height:1.9;text-align:left;display:inline-block">
+            <li>✓ 4 EP เรียนครบสมการ 4 ตัวแปร</li>
+            <li>✓ รวม 10 ชั่วโมง ดูทบทวนได้ 1 ปี</li>
+            <li>✓ สอนโดย อ.ชนะ (เรียนร่วมกับไบรอัน เทรซี่)</li>
+          </ul>
+          <div id="reg-err" class="uf-err" role="alert" style="text-align:left"></div>
+          <button type="button" class="btn" id="regbtn" style="width:100%;--acc:#B91C1C;--on-acc:#fff;margin-top:16px">ลงทะเบียนรับฟรี</button>
+          <p style="font-size:13px;color:#4b5565;margin:12px 0 0">กรอก 1 นาที — ทีมงานส่งวิธีเข้าเรียนให้ทางอีเมล</p>
+          <p style="font-size:12px;color:#8a97a5;margin:10px 0 0;line-height:1.5">การกดลงทะเบียนถือว่ายอมรับให้ Chana Consultant เก็บและใช้ข้อมูลเพื่อติดต่อเรื่องคลาส (PDPA)</p>
+        </div>
+        </div>
+      </form>
+      <p style="font-size:15px;margin:20px 0 0;color:#4b5565;text-align:center">สอบถามเพิ่มเติม LINE OA <a href="https://line.me/R/ti/p/@chana.w" style="color:#00274E">@chana.w</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== STATE B : THANK YOU = ONSITE UPSELL ===================== -->
+<div id="stateB" hidden>
+  <div id="upsell-content">
+  <!-- STICKY PROMO BAR (upsell only) -->
+  <div class="promobar">
+    <svg class="ic"><use href="#i-gift"/></svg>
+    <span>ลดสูงสุด <b>5,000 บาท</b> เมื่อใช้โค้ด <b>XMAS</b></span>
+    <em>· ถึง 31 ธ.ค.</em>
+  </div>
+
+  <!-- HOOK -->
+  <section class="band" style="padding-top:clamp(44px,6vw,80px);padding-bottom:0">
+    <div class="wrap" style="text-align:center">
+      <div style="margin-bottom:18px"><span style="display:inline-flex;align-items:center;gap:8px;font:600 clamp(15px,1.9vw,19px) 'Prompt',sans-serif;color:#4ade80;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);border-radius:999px;padding:9px 20px">✅ ยินดีด้วย! คุณได้ลงทะเบียนรับคลาสออนไลน์เรียบร้อยแล้ว</span></div>
+      <span class="u-kick">🙋‍♂️ เดี๋ยวก่อนครับ… ก่อนคุณจะไป</span>
+      <h1 class="u-head" data-r="mask">ผมมี <b>ข้อเสนอพิเศษ</b> มาให้คุณ</h1>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="band" style="padding-top:clamp(26px,4vw,40px);padding-bottom:0">
+    <div class="wrap">
+      <div class="vbar"><svg class="ic"><use href="#i-play"/></svg>กดดูวิดีโอนี้ก่อนตัดสินใจ</div>
+      <figure class="u-letterbox" data-r="wipe">
+        <video id="vsl-vid" data-usf-video="vsl" src="/vsl-losttime.mp4" muted loop playsinline preload="auto" aria-label="Ultimate Success Formula" style="cursor:pointer"></video>
+        <div class="tapsound" aria-hidden="true"><svg class="ic"><use href="#i-vol"/></svg><span>กดเพื่อฟังเสียง</span></div>
+      </figure>
+      <div style="text-align:center;margin-top:22px"><a class="btn" href="#onsite-offer" style="--acc:#B91C1C;--on-acc:#fff">🎁 รับข้อเสนอพิเศษ</a></div>
+    </div>
+  </section>
+
+  <!-- LAST TIME + VALUE HEADLINE -->
+  <section class="band" style="padding-top:clamp(30px,4.5vw,50px);padding-bottom:0">
+    <div class="wrap" style="text-align:center">
+      <div class="lasthit" data-r>คลาส <u>Ultimate Success Formula <b style="color:#ff5a5a;font-weight:800">Onsite</b></u> จัดเป็น<span>ครั้งสุดท้าย</span></div>
+      <p class="lead" data-r style="margin:24px auto 0;text-align:center;max-width:600px;font-size:clamp(18px,2.2vw,24px);line-height:1.55">ออนไลน์ให้คุณ <b style="color:#fff">“รู้”</b><br>คลาสสดให้คุณ <b style="color:#ff5a5a">“ถาม เข้าใจ และเอาไปใช้ได้จริง”</b></p>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET (เฉพาะคลาสสด) -->
+  <section class="band" style="padding-top:clamp(26px,4vw,40px);padding-bottom:0">
+    <div class="wrap">
+      <div class="getwrap" data-r="stagger">
+        <article class="getcard getcard--hl">
+          <div class="getcard__h"><span class="icbox"><svg class="ic"><use href="#i-award"/></svg></span><h4>เฉพาะคลาสสด</h4><span class="tag">ไฮไลต์</span></div>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg><span><b>ถาม-ตอบกับวิทยากร</b> เคลียร์ข้อสงสัยจากโจทย์จริงของคุณ</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span><b>Workshop ลงมือทำ</b> กับเป้าหมายของคุณเอง</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span><b>Insight ของอาจารย์ Brian</b> ที่ไม่มีในหนังสือเล่มไหน</span></li>
+          </ul>
+        </article>
+        <article class="getcard">
+          <div class="getcard__h"><span class="icbox"><svg class="ic"><use href="#i-target"/></svg></span><h4>เรียนครบ 4 ตัวแปรใน 5 ชั่วโมง</h4></div>
+          <ul class="four">
+            <li><svg class="ic"><use href="#i-check"/></svg><div><b>ตั้งเป้าหมาย</b><span>ตั้งเป้าที่ไปถึงได้จริง พร้อมแผนลงมือทันที</span></div></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><div><b>สร้างวินัย</b><span>สร้างนิสัยที่พาไปถึงเป้า ไม่หลุดกลางทาง</span></div></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><div><b>บริหารเวลา</b><span>โฟกัสงานสำคัญ ได้ผลมากขึ้นในเวลาเท่าเดิม</span></div></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><div><b>การขายและโน้มน้าว</b><span>สื่อสารให้คนเชื่อและทำตาม ขยายผลได้จริง</span></div></li>
+          </ul>
+        </article>
+        <article class="getcard">
+          <div class="getcard__h"><span class="icbox"><svg class="ic"><use href="#i-play"/></svg></span><h4>กลับบ้านแล้วทบทวนต่อได้</h4></div>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg><div><b>คลาสออนไลน์ Ultimate Success Formula 4 EP รวม 10 ชั่วโมง</b><span>ทบทวนบทเรียนซ้ำได้ไม่จำกัด ตลอด 1 ปีเต็ม — เรียนที่ไหน เมื่อไรก็ได้ · มูลค่า 2,950.-</span></div></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY LIVE > ONLINE -->
+  <section class="band" style="padding-top:clamp(40px,6vw,72px);padding-bottom:0">
+    <div class="wrap">
+      <div style="text-align:center">
+        <h2 data-r="mask">ทำไม “คลาสสด” ถึงเปลี่ยนคุณได้<br>มากกว่าการดูออนไลน์?</h2>
+        <p class="lead" style="margin:16px auto 0;text-align:center;max-width:620px">คลาสออนไลน์ให้ “ความรู้” — แต่ห้องเรียนสดให้ “การลงมือทำจริง” ที่พาคุณไปถึงผลลัพธ์เร็วกว่า</p>
+      </div>
+      <div class="cmp" data-r>
+        <table>
+          <thead><tr><th>สิ่งที่จะได้รับ</th><th>คลาสออนไลน์</th><th>คลาสสด</th></tr></thead>
+          <tbody>
+            <tr><td>รู้สมการ 4 ตัวแปร</td><td class="yes"><span><svg class="ic"><use href="#i-check"/></svg></span></td><td class="yes live"><span><svg class="ic"><use href="#i-check"/></svg></span></td></tr>
+            <tr><td>ถาม-ตอบกับวิทยากร</td><td class="no">–</td><td class="yes live"><span><svg class="ic"><use href="#i-check"/></svg></span></td></tr>
+            <tr><td>ลงมือทำกับเป้าตัวเอง</td><td class="no">–</td><td class="yes live"><span><svg class="ic"><use href="#i-check"/></svg></span></td></tr>
+            <tr><td>เอาไปปรับใช้กับงานของคุณ</td><td class="q">ทำเอง</td><td class="q live">มีคนช่วยตอบ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER CARD -->
+  <section class="band" id="onsite-offer">
+    <div class="wrap">
+      <div class="offercard" data-r>
+        <div class="bigcd">
+          <div><b data-cd-d>000</b><span>วัน</span></div>
+          <div><b data-cd-h>00</b><span>ชั่วโมง</span></div>
+          <div><b data-cd-m>00</b><span>นาที</span></div>
+          <div><b data-cd-s>00</b><span>วินาที</span></div>
+        </div>
+        <div class="bigcd-note" id="meetc-urgent">⏱ ข้อเสนอนี้หมดเขต 31 ธันวาคม 2026</div>
+        <div class="offer-ic"><svg class="ic"><use href="#i-ticket"/></svg></div>
+        <h3>สรุปมูลค่าที่คุณได้รับ</h3>
+        <ul class="vstack">
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>คลาสสดครึ่งวัน</b> ลงลึกสมการความสำเร็จครบทั้ง 4 ตัวแปร<br><span style="color:var(--n40);font-size:13.5px">วันอาทิตย์ที่ 24 ม.ค. 2570 · 13.00–18.00 น.</span></span><span class="val">มูลค่า 9,950.-</span></li>
+          <li><svg class="ic"><use href="#i-play"/></svg><span><b>คลาสออนไลน์ Ultimate Success Formula ฟรี</b> ทบทวนได้ 1 ปี</span><span class="val">มูลค่า 2,950.-</span></li>
+          <li><svg class="ic"><use href="#i-play"/></svg><span><b>Insight ที่ไม่เคยมีในหนังสือเล่มไหนของ Brian</b> ถอดให้ฟังแบบเจาะลึก</span><span class="val">พิเศษ</span></li>
+          <li><svg class="ic"><use href="#i-award"/></svg><span><b>Workshop พิเศษ ลงมือทำ</b> มีเฉพาะในคลาสสดเท่านั้น</span><span class="val">พิเศษ</span></li>
+          <li><svg class="ic"><use href="#i-pin"/></svg><span>จัดที่ <b>Grande Centre Point</b> Ploenchit กรุงเทพฯ</span></li>
+        </ul>
+        <div style="text-align:center;margin-top:12px;padding-top:14px;border-top:1px dashed var(--line);font:700 clamp(16px,2.1vw,20px) &quot;Prompt&quot;,sans-serif;color:var(--navy)">มูลค่ารวม <span style="color:#ff5a5a">12,900 บาท</span></div>
+        <div style="text-align:center;margin-top:16px"><span class="save"><svg class="ic" style="width:18px;height:18px"><use href="#i-gift"/></svg>ราคาพิเศษสำหรับคุณเท่านั้น</span></div>
+        <div class="amtwrap" style="display:flex;flex-direction:column;align-items:center;gap:2px">
+          <div style="display:flex;gap:14px;align-items:baseline;justify-content:center"><span class="was">9,950</span><span class="was" id="meetc-was2" hidden>5,950</span></div>
+          <div class="amt" id="meetc-amt" style="margin-top:2px"><span id="meetc-price">5,950</span> <small>บาท</small></div>
+        </div>
+        <div style="text-align:center;color:#4b5565;font-size:13.5px;margin-top:6px">อาทิตย์ 24 ม.ค. 2570 · 13.00–18.00 น.<br>Grande Centre Point Ploenchit</div>
+        <div class="saveline" id="meetc-giftmsg" style="color:#e11d2a;font-weight:700;font-size:15.5px;margin-top:14px">🎄 ใส่โค้ด <span style="color:#e11d2a">XMAS</span> เหลือ 4,950 บาท <span style="font-weight:500;color:#8a97a5">(ยังไม่รวม VAT)</span></div>
+        <div class="uf" style="max-width:300px;margin:14px auto 0"><input id="meetc-code" type="text" autocapitalize="characters" placeholder=" "><label for="meetc-code">กรอก Promo Code</label></div>
+        <small id="meetc-code-hint" style="display:none;text-align:center;margin-top:8px;font-size:13.5px;font-weight:600"></small>
+        <div class="vat-note" id="vat-note" hidden>+ VAT 7% และหัก ณ ที่จ่าย 3%</div>
+        <label for="meetc-vat" class="vatrow">
+          <input type="checkbox" id="meetc-vat">
+          <span>ขอใบกำกับภาษี<br><span style="font-size:12.5px;color:#8a97a5">ส่งรายละเอียดบริษัทเพื่อขอใบกำกับได้ทาง LINE OA @chana.w</span></span>
+        </label>
+        <div id="meetc-err" class="uf-err" role="alert"></div>
+        <button type="button" class="btn" id="meetc-paybtn">จองที่นั่งคลาสสด — 5,950 บาท</button>
+        <p class="note">ชำระผ่านโอนเงินหรือบัตรเครดิต/เดบิต บนระบบ Stripe ที่ปลอดภัย</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DECLINE: free only -->
+  <section class="band" style="padding-top:clamp(28px,4vw,46px);padding-bottom:clamp(44px,6vw,72px)">
+    <div class="wrap" style="text-align:center">
+      <button type="button" class="declinebtn" id="decline-btn">ไม่เป็นไรครับ — ขอยืนยันรับแค่คลาสออนไลน์ฟรีก็พอ ›</button>
+    </div>
+  </section>
+  </div><!-- /upsell-content -->
+
+  <!-- FREE-ONLY DONE -->
+  <div id="free-done" hidden>
+    <section class="band" style="padding-top:clamp(64px,11vw,130px);padding-bottom:clamp(44px,7vw,90px)">
+      <div class="wrap ty">
+        <div class="done-mark"><svg class="ic"><use href="#i-check"/></svg></div>
+        <h2 style="color:#fff">เรียบร้อยครับ 🎉</h2>
+        <p>คุณลงทะเบียน <b style="color:#fff">คลาสออนไลน์ Ultimate Success Formula</b> เรียบร้อยแล้ว</p>
+        <div class="mailnote"><svg class="ic"><use href="#i-check"/></svg>ทีมงานจะส่งวิธีเข้าเรียนให้คุณทางอีเมลที่ลงทะเบียนไว้</div>
+        <p style="font-size:14px;color:var(--n40);margin-top:20px">หากเปลี่ยนใจอยากเข้าคลาส Onsite ทักทีมงานได้ที่ LINE OA @chana.w</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div><svg class="logo" role="img" aria-label="Chana Consultant" style="color:#fff;margin-bottom:10px"><use href="#logo-h"/></svg>LINE OA <a href="https://line.me/R/ti/p/@chana.w">@chana.w</a> · info@chanaconsultant.com</div>
+      <div style="align-self:flex-end">ด้วยความระลึกถึงอาจารย์ไบรอัน เทรซี่ (1944–2026)</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+{
+/*@include _data.js*/
+
+/* ===== endpoint + Onsite (MEETC) Stripe links — ต้องตรงกับ _core.js / Apps Script ===== */
+const USF_ENDPOINT="https://script.google.com/macros/s/AKfycbyWmD872kzMfnkxRUY3xRnJ_nZPCk2P3I8dXjlpWiufrw3AKSkWRnEhHUNw0_iLSPrI/exec";
+/* ราคาปกติ 5,950 (จ่ายได้เลย) · โค้ด MEET ลดเหลือ 4,950 — ลิงก์ตรงกับ _core.js special/promo */
+const PRICE_DEFAULT={novat:["5,950","https://buy.stripe.com/28E00i31Vdgb3gIavgg360F"],vat:["6,188","https://buy.stripe.com/dRm4gydGz0tp04w32Og360G"]};
+const PRICE_MEET={novat:["4,950","https://buy.stripe.com/9B6aEW6e70tp7wY6f0g360C"],vat:["5,148","https://buy.stripe.com/28E4gycCv2Bx9F6eLwg360E"]};
+const _V=n=>_P('usfForm').elements[n].value.trim();
+function oErr(id,m){var e=_P(id);e.textContent=m;e.className='uf-err';void e.offsetWidth;e.className='uf-err on';}
+function oClr(id){_P(id).className='uf-err';}
+
+/* ad attribution (UTM/referrer) — first-touch, kept across refresh */
+const ATTR=(function(){
+ const q=new URLSearchParams(location.search),pick=k=>(q.get(k)||'').trim().slice(0,120);
+ let a={us:pick('utm_source'),um:pick('utm_medium'),uc:pick('utm_campaign'),ut:pick('utm_term'),un:pick('utm_content'),ref:(document.referrer||'').slice(0,200)};
+ try{const s=JSON.parse(localStorage.getItem('usf_attr')||'null');
+  if(a.us||a.um||a.uc)localStorage.setItem('usf_attr',JSON.stringify(a));else if(s)a=s;else localStorage.setItem('usf_attr',JSON.stringify(a));}catch(e){}
+ let s;if(a.us)s=a.us+(a.um?' / '+a.um:'')+(a.uc?' / '+a.uc:'');else if(a.ref){try{s='ref: '+new URL(a.ref).hostname;}catch(e){s='ref: '+a.ref;}}else s='direct';
+ a.source=s;return a;
+})();
+function baseData(extra){return Object.assign({name:_V('name'),nickname:_V('nickname'),email:_V('email'),tel:_V('tel'),line:_V('line'),
+ company:_V('company'),position:_V('position'),problem:_V('problem'),source:ATTR.source,utmSource:ATTR.us,utmMedium:ATTR.um,utmCampaign:ATTR.uc,utmContent:ATTR.un,utmTerm:ATTR.ut,
+ pdpa:'yes',copyright:'yes',media:''},extra);}
+function post(data){return fetch(USF_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)}).catch(function(){});}
+const ref_=p=>'SP_'+p+'__USF__'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+/* ชื่อมั่ว/placeholder → false (คัดออก) · รองรับไทย+อังกฤษ */
+function usfNameOk(s){
+ s=(s||'').trim(); if(s.length<2) return false;
+ var low=s.toLowerCase();
+ var letters=low.replace(/[^a-z\u0E00-\u0E7F]/g,'').replace(/ๆ/g,'');
+ if(letters.length<2) return false;
+ var junk=['test','tester','testtest','testing','na','none','null','nil','nan','asdf','asdfg','qwerty','xxx','yyy','zzz','aaa','bbb','ccc','abc','abcd','dummy','sample','example','user','admin','guest','unknown','noname','ทดสอบ','ทดสอบทดสอบ','todsob','todsorb','ไม่มี','ไม่ระบุ'];
+ var w1=low.split(/\s+/)[0].replace(/[^a-z\u0E00-\u0E7F]/g,'');
+ if(junk.indexOf(letters)>-1||junk.indexOf(w1)>-1) return false;
+ if(/^(.)\1+$/.test(letters)) return false;
+ if(/asdf|sdfg|dfgh|qwer|wert|erty|zxcv|xcvb|hjkl|uiop/.test(low)) return false;
+ if(/^[a-z]+$/.test(letters)&&letters.length>=3&&!/[aeiouy]/.test(letters)) return false;
+ return true;
+}
+
+/* STATE A → free online registration → tag usf_online → show STATE B */
+_P('regbtn').addEventListener('click',function(){
+ oClr('reg-err');
+ if(!_V('name')||!_V('nickname')||!_V('email')||!_V('tel')||!_V('line')||!_V('company')||!_V('position'))return oErr('reg-err','กรุณากรอกข้อมูลให้ครบทุกช่อง (ยกเว้น “เป้าหมายที่อยากไปให้ถึง”)');
+ if(!usfNameOk(_V('name')))return oErr('reg-err','กรุณากรอกชื่อ-นามสกุลจริงให้ถูกต้อง');
+ if(!usfNameOk(_V('nickname')))return oErr('reg-err','กรุณากรอกชื่อเล่นให้ถูกต้อง');
+ var _em=_V('email').trim();
+ var _emOk=/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/.test(_em)&&!/\.\./.test(_em)&&!/^\./.test(_em)&&!/\.@/.test(_em)&&!/@\./.test(_em);
+ if(!_emOk)return oErr('reg-err','กรุณากรอกอีเมลให้ถูกต้อง เช่น name@email.com');
+ var _dom=(_em.split('@')[1]||'').toLowerCase();
+ var _badDom=['mailinator.com','tempmail.com','temp-mail.org','10minutemail.com','guerrillamail.com','yopmail.com','trashmail.com','getnada.com','sharklasers.com','fakeinbox.com','maildrop.cc','dispostable.com','mailnesia.com','throwawaymail.com'];
+ if(_badDom.indexOf(_dom)>-1)return oErr('reg-err','กรุณาใช้อีเมลจริง (ไม่รองรับอีเมลชั่วคราว)');
+ var _tel=_V('tel').replace(/\D/g,'');
+ var _telOk=/^0[689]\d{8}$/.test(_tel)||/^0[2-7]\d{7}$/.test(_tel)||/^66[689]\d{8}$/.test(_tel);
+ if(!_telOk)return oErr('reg-err','กรุณากรอกเบอร์โทรให้ถูกต้อง (มือถือ 10 หลัก ขึ้นต้นด้วย 08/09/06)');
+ const btn=this;btn.disabled=true;btn.textContent='กำลังลงทะเบียน...';
+ post(baseData({regtag:'usf_online',code:'',price:'0',invoice:'',ref:ref_('ONLINE')})).finally(function(){
+  _P('stateA').hidden=true;_P('stateB').hidden=false;
+  try{window.scrollTo({top:0,behavior:'auto'});}catch(e){}
+  revealAll();playVids();startMeetcCd();
+ });
+});
+
+/* STATE B → onsite upsell: VAT toggles price, pay → tag usf_meetc → Stripe 4,950 */
+/* ราคาปกติ 5,950 จ่ายได้เลย · โค้ด "MEET" สลับเป็นราคาคริสต์มาส 4,950 · VAT ปรับตามเทียร์ */
+let meetcUnlocked=false;
+function mRow(){var t=meetcUnlocked?PRICE_MEET:PRICE_DEFAULT;return (_P('meetc-vat')&&_P('meetc-vat').checked)?t.vat:t.novat;}
+function meetcSync(){
+ var el=_P('meetc-code'),code=el?el.value.replace(/[\s​‌‍﻿]/g,'').toUpperCase():'';
+ meetcUnlocked=(code==='XMAS');
+ var r=mRow(),priceEl=_P('meetc-price'),amt=_P('meetc-amt'),was2=_P('meetc-was2'),btn=_P('meetc-paybtn'),hint=_P('meetc-code-hint');
+ if(priceEl) priceEl.textContent=r[0];
+ if(was2) was2.hidden=!meetcUnlocked;                 // ขีดฆ่า 5,950 เฉพาะตอนปลดโค้ด
+ if(amt) amt.style.color=meetcUnlocked?'#e11d2a':'';  // ราคาพิเศษสีแดง
+ if(btn) btn.textContent='จองที่นั่งคลาสสด — '+r[0]+' บาท';
+ if(hint){
+  if(meetcUnlocked){hint.style.display='block';hint.style.color='#16a34a';hint.textContent='✅ ปลดราคาพิเศษแล้ว ลดเพิ่ม 1,000 บาท เหลือ '+r[0]+' บาท';}
+  else if(code){hint.style.display='block';hint.style.color='#b70000';hint.textContent='ไม่พบโค้ด “'+code+'” — เว้นว่างไว้เพื่อจองราคาปกติ 5,950 บาท';}
+  else hint.style.display='none';
+ }
+ if(_P('vat-note')) _P('vat-note').hidden=!(_P('meetc-vat')&&_P('meetc-vat').checked);
+}
+if(_P('meetc-code')) _P('meetc-code').addEventListener('input',meetcSync);
+if(_P('meetc-vat')) _P('meetc-vat').addEventListener('change',meetcSync);
+meetcSync();
+_P('meetc-paybtn').addEventListener('click',function(){
+ oClr('meetc-err');
+ const r=mRow(),ref=ref_('MEETC'),btn=this;btn.disabled=true;btn.textContent='กำลังบันทึก...';
+ post(baseData({regtag:'usf_meetc',code:meetcUnlocked?'XMAS':'MEETC',price:r[0],invoice:(_P('meetc-vat')&&_P('meetc-vat').checked)?'yes':'',ref:ref})).finally(function(){
+  let link=r[1];link+=(link.indexOf('?')===-1?'?':'&')+'client_reference_id='+encodeURIComponent(ref);
+  window.location.href=link;
+ });
+});
+
+/* countdown เดดไลน์เดียว: 31 ธ.ค. 2026 23:59 (เวลาไทย) */
+let meetcCdStarted=false;
+function startMeetcCd(){
+ if(meetcCdStarted) return; if(!document.querySelector('[data-cd-d],[data-cd-h],[data-cd-m],[data-cd-s]')) return; meetcCdStarted=true;
+ const DL=new Date('2026-12-31T23:59:59+07:00').getTime();
+ const p2=n=>(n<10?'0':'')+n;
+ const setBox=(sel,v)=>document.querySelectorAll(sel).forEach(c=>c.textContent=v);
+ (function tick(){
+  const ms=DL-Date.now();
+  if(ms<=0){ setBox('[data-cd-d]','0'); setBox('[data-cd-h]','00'); setBox('[data-cd-m]','00'); setBox('[data-cd-s]','00'); const u=_P('meetc-urgent'); if(u) u.textContent='ข้อเสนอนี้หมดเขตแล้ว — ติดต่อทีมงานทาง LINE OA @chana.w'; return; }
+  const tot=Math.floor(ms/1000), d=Math.floor(tot/86400), h=Math.floor(tot%86400/3600), m=Math.floor(tot%3600/60), s=tot%60;
+  setBox('[data-cd-d]',String(d)); setBox('[data-cd-h]',p2(h)); setBox('[data-cd-m]',p2(m)); setBox('[data-cd-s]',p2(s));
+  setTimeout(tick,1000);
+ })();
+}
+startMeetcCd();
+
+/* ปุ่มล่างสุด: ยืนยันรับแค่คลาสออนไลน์ฟรี → แสดงหน้าขอบคุณ */
+if(_P('decline-btn')) _P('decline-btn').addEventListener('click',function(){
+ _P('upsell-content').hidden=true; _P('free-done').hidden=false;
+ try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+});
+
+/* ===== motion (icons draw, reveals, video autoplay, smooth scroll) — standalone ===== */
+R.querySelectorAll('svg.ic').forEach(s=>{const u=s.querySelector('use');if(!u)return;const id=(u.getAttribute('href')||'').slice(1),sym=document.getElementById(id);if(!sym)return;
+ s.setAttribute('viewBox',sym.getAttribute('viewBox'));s.setAttribute('aria-hidden','true');s.dataset.i=id.slice(2);s.innerHTML=sym.innerHTML;
+ s.querySelectorAll('path,circle,rect').forEach((p,i)=>{p.setAttribute('pathLength','1');p.style.setProperty('--k',i)})});
+R.querySelectorAll('[data-r=stagger]').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+const pend=[];let sch=0;
+const check=()=>{sch=0;const vh=innerHeight,vw=innerWidth;for(let i=pend.length-1;i>=0;i--){const [el,fn,f]=pend[i],r=el.getBoundingClientRect();
+ if((r.width||r.height)&&r.bottom>0&&r.top<vh*(1-f)&&r.right>0&&r.left<vw){pend.splice(i,1);fn(el)}}};
+const schedule=()=>{if(!sch)sch=requestAnimationFrame(check)};
+const seen=(els,fn,f)=>{[...els].forEach(el=>pend.push([el,fn,f||.06]));schedule()};
+addEventListener('scroll',schedule,{capture:true,passive:true});addEventListener('resize',schedule);
+function revealAll(){seen(R.querySelectorAll('[data-r]:not(.in)'),el=>el.classList.add('in'));seen(R.querySelectorAll('svg.ic:not(.on)'),el=>el.classList.add('on'),.001);}
+revealAll();
+const vio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!RM)v.play().catch(()=>{})}else v.pause()}),{threshold:.3}):null;
+function playVids(){R.querySelectorAll('video[data-usf-video]').forEach(v=>{v.muted=true;if(RM)v.controls=true;if(vio)vio.observe(v)});}
+playVids();
+R.querySelectorAll('.u-letterbox video').forEach(function(v){
+ v.addEventListener('click',function(){
+  if(v.muted){v.muted=false;v.loop=false;v.controls=true;try{v.currentTime=0;}catch(e){}v.play().catch(function(){});
+   var fig=v.closest('.u-letterbox');if(fig)fig.classList.add('played');}
+ });});
+R.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+ e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+
+/* ทุกปุ่ม CTA → ยิง InitiateCheckout (qualified action สำหรับ Meta Ads) */
+R.querySelectorAll('a.btn[href="#register"],#regbtn,a.btn[href="#onsite-offer"],#meetc-paybtn').forEach(function(b){b.addEventListener('click',function(){try{fbq('track','InitiateCheckout',{value:4950,currency:'THB',content_name:'USF Online'});}catch(e){}});});
+}
+</script>
+</div>

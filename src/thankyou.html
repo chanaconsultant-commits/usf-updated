@@ -2,6 +2,13 @@
   ตั้งเป็นปลายทางของ: (1) Stripe success URL (หลังจ่ายเสร็จ)  (2) GHL form On-Submit redirect (เคสโค้ดฟรี) -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1846642226577523');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1846642226577523&ev=PageView&noscript=1"/></noscript>
+<!-- /Meta Pixel -->
 <style>
 .usfty{--navy:#00274E;--n70:#4D6883;--n40:#99A9B8;--n15:#D9DFE4;--lbg:#E8EDF5;--warm:#F7F7F5;--ink:#1F2937;--mute:#4b5565;--line:#06C755;
   font:17px/1.7 "Prompt","Poppins",system-ui,sans-serif;color:var(--ink);background:var(--warm);min-height:100vh;display:grid;place-items:center;padding:clamp(24px,5vw,56px) 18px}
@@ -56,3 +63,26 @@
     <p class="foot">สอบถามเพิ่มเติม LINE OA <a href="https://line.me/R/ti/p/@chana.w">@chana.w</a> · info@chanaconsultant.com</p>
   </div>
 </div>
+<script>
+/* USF thank-you tracking: fire Purchase (value from payment), track LINE OpenChat click */
+(function(){
+  var qp=new URLSearchParams(location.search);
+  function num(s){s=String(s||'').replace(/[^0-9.]/g,'');var n=parseFloat(s);return isNaN(n)?0:n;}
+  /* paid amount: ?amount= from the Stripe redirect wins; else the value stashed on this browser before checkout */
+  var amount=num(qp.get('amount'));
+  if(!amount){try{amount=num(localStorage.getItem('usf_amount'));}catch(e){}}
+  /* only count a real purchase: Stripe passed session_id/paid, or this browser went through our checkout */
+  var pending=false;try{pending=localStorage.getItem('usf_pending')==='1';}catch(e){}
+  var paid=qp.has('amount')||qp.has('session_id')||qp.get('paid')==='1'||pending;
+  var fired=false;try{fired=sessionStorage.getItem('usf_purchase_fired')==='1';}catch(e){}
+  if(window.fbq&&paid&&!fired){
+    fbq('track','Purchase',{value:amount,currency:'THB'});
+    try{sessionStorage.setItem('usf_purchase_fired','1');}catch(e){}
+    try{localStorage.removeItem('usf_pending');localStorage.removeItem('usf_amount');}catch(e){}
+  }
+  var lb=document.querySelector('.line-btn');
+  if(lb)lb.addEventListener('click',function(){
+    if(window.fbq)fbq('trackCustom','ThankYouLineClick',{value:amount,currency:'THB'});
+  });
+})();
+</script>

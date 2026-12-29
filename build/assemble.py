@@ -81,12 +81,27 @@ print(f"OK -> {ty_out}  ({ty_out.stat().st_size:,} bytes)")
 VAR = ROOT / "src" / "variants"
 INC = re.compile(r"(?:<!--|/\*)@include ([\w.]+)(?:-->|\*/)")
 PREVIEW = ('<!DOCTYPE html>\n<html lang="th"><head><meta charset="utf-8">'
-           '<meta name="viewport" content="width=device-width,initial-scale=1"><title>{t}</title>'
+           '<meta name="viewport" content="width=device-width,initial-scale=1">{head}'
            '<style>body{{margin:0}}</style></head><body>\n{b}\n</body></html>\n')
+SEO = re.compile(r'<!--@seo\s+title="([^"]*)"\s+desc="([^"]*)"\s*-->\n?')
+def _esc(s):
+    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
 for src in sorted(VAR.glob("[!_]*.html")):
     html = src.read_text(encoding="utf-8")
     while INC.search(html):
         html = INC.sub(lambda m: (VAR / m.group(1)).read_text(encoding="utf-8").rstrip("\n"), html)
+    m_seo = SEO.search(html)
+    if m_seo:
+        _t, _d = _esc(m_seo.group(1)), _esc(m_seo.group(2))
+        head = (f"<title>{_t}</title>"
+                f'<meta name="description" content="{_d}">'
+                f'<meta property="og:title" content="{_t}">'
+                f'<meta property="og:description" content="{_d}">'
+                f'<meta property="og:type" content="website">'
+                f'<meta name="twitter:card" content="summary">')
+        html = SEO.sub("", html, count=1)
+    else:
+        head = f"<title>USF · {src.stem}</title>"
     keys = re.search(r"<!--@media ([^>]*)-->", html).group(1).split()
     html = re.sub(r"<!--@media [^>]*-->\n?", "", html)
     imgs = [k for k in keys if (ASSETS / f"{k}.jpg").exists()]
@@ -101,4 +116,4 @@ for src in sorted(VAR.glob("[!_]*.html")):
     print(f"   videos={len(vids)}")
     prev = ROOT / "dist" / "preview" / f"{src.stem}.html"
     prev.parent.mkdir(parents=True, exist_ok=True)
-    prev.write_text(PREVIEW.format(t=f"USF · {src.stem}", b=html), encoding="utf-8")
+    prev.write_text(PREVIEW.format(head=head, b=html), encoding="utf-8")
