@@ -421,7 +421,7 @@ if('IntersectionObserver' in window){const po=new IntersectionObserver(es=>es.fo
 /*@include _core.js*/
 
 /* ทุกปุ่มจอง (CTA) → ยิง InitiateCheckout (qualified action สำหรับ Meta Ads) · ปุ่มชำระเงินจริงยิงด้วยยอดจริงจาก _core.js อยู่แล้ว */
-R.querySelectorAll('a.btn[href="#register"]').forEach(function(b){b.addEventListener('click',function(){try{fbq('track','InitiateCheckout',{value:4950,currency:'THB',content_name:'USF Seminar a-stage'});}catch(e){}});});
+R.querySelectorAll('a.btn[href="#register"]').forEach(function(b){b.addEventListener('click',function(){try{fbq('track','InitiateCheckout',{value:4950,currency:'THB',content_name:'USF Seminar b-topform'});}catch(e){}});});
 }
 </script>
 </div>

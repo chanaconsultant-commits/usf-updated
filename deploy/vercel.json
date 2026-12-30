@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/lineoa", "destination": "/online?utm_source=line&utm_medium=oa&utm_campaign=lineoa", "permanent": false },
+    { "source": "/meetc", "destination": "/online?utm_source=line&utm_medium=oa&utm_campaign=meetc", "permanent": false },
+    { "source": "/exbank", "destination": "/?utm_source=line&utm_medium=group&utm_campaign=exbank", "permanent": false },
+    { "source": "/online/exbank", "destination": "/online?utm_source=line&utm_medium=group&utm_campaign=exbank", "permanent": false }
+  ]
+}
