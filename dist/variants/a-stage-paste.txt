@@ -182,17 +182,23 @@
 @media(max-width:860px){.usf .sticky{display:flex}.usf .who{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.usf{font-size:16px}.usf .who{grid-template-columns:1fr}.usf .btn{width:100%}}
 </style>
-<!-- Vercel Web Analytics + A/B variant tracking -->
+<!-- Vercel native pageviews (basic) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- A/B tracking → Apps Script (visit / time+duration / checkout) · dashboard = /admin -->
 <script>(function(){
+  var EP='https://script.google.com/macros/s/AKfycbyWmD872kzMfnkxRUY3xRnJ_nZPCk2P3I8dXjlpWiufrw3AKSkWRnEhHUNw0_iLSPrI/exec';
   function V(){return window.USF_AB||'?';}
-  function ev(n){try{window.va('event',{name:n,data:{variant:V()}});}catch(e){}}
-  addEventListener('load',function(){ev('usf_visit');});
-  addEventListener('click',function(e){
-    var t=e.target&&e.target.closest&&e.target.closest('#usf-paybtn,#buybtn,#regbtn');
-    if(t)ev('usf_checkout');
-  },true);
+  function vid(){try{var m=document.cookie.match(/(?:^|;\s*)usf_vid=([^;]+)/);if(m)return m[1];
+    var v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+    document.cookie='usf_vid='+v+';path=/;max-age=31536000;SameSite=Lax';return v;}catch(e){return 'x';}}
+  var ID=vid(),t0=Date.now(),sent=false;
+  function hit(ev,ex){try{new Image().src=EP+'?action=track&ev='+ev+'&variant='+encodeURIComponent(V())+'&vid='+encodeURIComponent(ID)+(ex||'')+'&t='+Date.now();}catch(e){}}
+  hit('visit');
+  document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('#usf-paybtn,#buybtn,#regbtn');if(t)hit('checkout');},true);
+  function leave(){if(sent)return;sent=true;hit('time','&dur='+Math.round((Date.now()-t0)/1000));}
+  addEventListener('pagehide',leave);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')leave();});
 })();</script>
 <script>window.USF_AB='A';</script>
 <!-- Meta Pixel Code -->
