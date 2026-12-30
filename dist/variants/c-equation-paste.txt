@@ -182,6 +182,18 @@
 @media(max-width:860px){.usf .sticky{display:flex}.usf .who{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.usf{font-size:16px}.usf .who{grid-template-columns:1fr}.usf .btn{width:100%}}
 </style>
+<!-- Vercel Web Analytics + A/B variant tracking -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>(function(){
+  function V(){return window.USF_AB||'?';}
+  function ev(n){try{window.va('event',{name:n,data:{variant:V()}});}catch(e){}}
+  addEventListener('load',function(){ev('usf_visit');});
+  addEventListener('click',function(e){
+    var t=e.target&&e.target.closest&&e.target.closest('#usf-paybtn,#buybtn,#regbtn');
+    if(t)ev('usf_checkout');
+  },true);
+})();</script>
 <style>
 .usf.vc{--mute:#4D5C6E;background:var(--lbg)}
 .usf.vc h2{font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.3}

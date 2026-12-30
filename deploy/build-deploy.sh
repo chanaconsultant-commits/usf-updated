@@ -28,8 +28,30 @@ cp deploy/middleware.js "$OUT/middleware.js"              # A/B split ที่ 
 printf '{"projectId":"prj_s1GoE3qZ8ktNpJU2YRXLVZUbpoL9","orgId":"team_THnTLinkZcYCKhGN27zVntoQ"}\n' \
   > "$OUT/.vercel/project.json"
 
+# A/B dashboard + API
+rm -rf "$OUT/api"; cp -r deploy/api "$OUT/api"        # /api/ab-stats (Vercel Function)
+cp deploy/extra/admin.html "$OUT/admin.html"          # /admin dashboard
+
 # thankyou.html ไม่ได้อยู่ใน dist/preview — ดึงจาก live ถ้ายังไม่มี
 [ -s "$OUT/thankyou.html" ] || curl -fsS -o "$OUT/thankyou.html" https://usfseminar.chanaconsultant.com/thankyou || true
+
+# ฝัง purchase tracking (usf_purchase) ลง thankyou
+python3 - "$OUT/thankyou.html" <<'PY'
+import sys
+p=sys.argv[1]; s=open(p,encoding='utf-8').read()
+snip=('<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>'
+      '<script defer src="/_vercel/insights/script.js"></script>'
+      '<script>/*ab-pur*/addEventListener("load",function(){try{if(sessionStorage.getItem("usf_ab_pur")==="1")return;'
+      'var m=document.cookie.match(/(?:^|;\\s*)usf_ab=([A-Za-z]+)/);'
+      'window.va("event",{name:"usf_purchase",data:{variant:m?m[1]:"?"}});'
+      'sessionStorage.setItem("usf_ab_pur","1");}catch(e){}})</script>')
+if '/*ab-pur*/' not in s:
+    s = s.replace('</body>', snip+'\n</body>', 1) if '</body>' in s else s+snip
+    open(p,'w',encoding='utf-8').write(s)
+    print('thankyou: purchase tracking injected')
+else:
+    print('thankyou: already has tracking')
+PY
 
 echo "[4/4] พร้อม deploy"
 echo
